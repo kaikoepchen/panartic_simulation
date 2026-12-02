@@ -1,0 +1,5 @@
+output/
+boundary_data/
+logs/
+*.jld2
+*.nc
