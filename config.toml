@@ -16,7 +16,7 @@ depth      = 5000   # maximum depth (m)
 
 [time]
 start_date = 2010-10-01   # initial condition (GLORYS); the run starts at noon
-dt_minutes = 3            # time step (tested stable for 30 days at 9 km)
+dt_minutes = 3            # time step: 3 tested for 30 days; 5 stable in a 5-day test (~40% faster); 10 blows up
 stop_hours = 720          # length of the run (30 days); 3 years: 26304
 
 [atmosphere]

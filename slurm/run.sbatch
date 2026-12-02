@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH -p <gpu partition>
 #SBATCH -A <account>
-#SBATCH --gres=gpu:1               # one GPU: >= 16 GB for 50 levels, >= 32 GB for 100 levels
+#SBATCH --gres=gpu:1               # one GPU: >= 16 GB for 50 levels, >= 24 GB for 100 levels
 #SBATCH -c 4
 #SBATCH --mem=80G                  # the first run on a new grid regrids GEBCO on the CPU (~55 GB)
 #SBATCH -t 24:00:00                # set to your partition's limit; longer runs are resubmitted (see README)

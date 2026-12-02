@@ -12,7 +12,7 @@ The default `config.toml` is a 1/12° (9 km), 50-level run: 30 days from 1 Octob
 
 - **Julia 1.13** via [juliaup](https://github.com/JuliaLang/juliaup) (`juliaup add 1.13`; the commands below use
   `julia +1.13`). `Manifest.toml` is written by 1.13.
-- **A GPU** with ≥ 16 GB for 50 levels (uses 12 GB) or ≥ 32 GB for 100 levels (estimated ~25 GB).
+- **A GPU** with ≥ 16 GB for 50 levels (uses 12 GB) or ≥ 24 GB for 100 levels (uses 20 GB).
 - **A Copernicus Marine account** ([marine.copernicus.eu](https://marine.copernicus.eu)) for GLORYS, exported in the
   shell you submit from:
   `export COPERNICUSMARINE_SERVICE_USERNAME=... COPERNICUSMARINE_SERVICE_PASSWORD=...`
@@ -74,7 +74,7 @@ Set these in your copy:
          DAYS=741:1097 sbatch -d afterok:$j slurm/prepare_boundaries.sbatch $e my.toml
    done
    ```
-3. The run takes ~2.5 days on an A100. If your wall-time limit is shorter, chain jobs; each resumes from the latest
+3. The run takes ~2.5 days on an A100 (~1.5 on an H100; set `dt_minutes = 5` for ~40% less). If your wall-time limit is shorter, chain jobs; each resumes from the latest
    restart file (`[checkpoint] interval_days`; use e.g. 90 for long runs and delete older restart files):
    ```bash
    j=$(sbatch --parsable slurm/run.sbatch my.toml)
@@ -82,11 +82,16 @@ Set these in your copy:
    ```
    Each resubmission spends ~30 min starting up; extra jobs after the run has finished end right away.
 
-## Cost (measured: 1/12°, 50 levels, one A100 80 GB)
+## Cost (measured at 1/12°)
 
-Start-up ~25–35 min (including compiling); ~3.3 min per simulated day on an A100 (3 years: ~2.5 days), ~2 min on an
-H100 (3 years: ~1.5 days); 12 GB of GPU memory. 100 levels: about twice the time and memory (estimate). A 10-minute
-time step blows up at this resolution; 3 minutes is tested.
+| | GPU memory | A100, per simulated day | H100, per simulated day | 3 years, A100 / H100 |
+|---|---|---|---|---|
+| 50 levels, 3-min step | 12 GB | 3.3 min | 2.0 min | ~2.5 / ~1.5 days |
+| 50 levels, 5-min step | 12 GB | ~2 min | 1.2 min | ~1.5 days / ~22 h |
+| 100 levels, 3-min step | 20 GB | 4.5 min | ~2.8 min (estimate) | ~3.4 / ~2.1 days |
+
+Start-up adds ~25–35 min per job (including compiling). Time step: 3 minutes is tested over 30 days; 5 minutes over
+5 days (50 levels); 10 minutes blows up in the first hour.
 
 ## Output
 
