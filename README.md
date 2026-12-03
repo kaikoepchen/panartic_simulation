@@ -58,8 +58,9 @@ Set these in your copy:
 
 - `[paths] data_dir`: where downloads are cached (default `""` is inside `~/.julia`), `output_dir`: model output, and
   `[boundary_data] dir`: the strips. Use scratch for all three.
+- `[grid] top_cell_m`: thickness of the top cell; without it the levels are stretched with scale `depth / 4`.
 - `[time] start_date` and `stop_hours`, and `[boundary_data] start_date` (normally the same date). The strips cover
-  exactly the config's period, so after changing dates or the grid (`spacing_km`, `Nz`), build new strips in a new
+  exactly the config's period, so after changing dates or the grid (`spacing_km`, `Nz`, `depth`, `top_cell_m`), build new strips in a new
   `[boundary_data] dir`. The period must lie within GLORYS and JRA55.
 
 ## A three-year run
